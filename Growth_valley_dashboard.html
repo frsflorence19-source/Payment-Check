@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Valley Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg: #F5F3ED;
+            --card: #FFFFFF;
+            --gold: #B8811E;
+            --gold2: #D4A843;
+            --gold-light: #F9EDD0;
+            --gold-soft: #FDF6E9;
+            --text: #1C1C2E;
+            --muted: #8A8A9A;
+            --border: #E8E3D8;
+            --green: #1A9E55;
+            --blue: #1E6FB8;
+            --pink: #B8001E;
+            --orange: #C85A0A;
+            --purple: #7030A0;
+            --teal: #0A7A6A;
+            --red: #D0021B;
+            --maroon: #8B0000;
+            --indigo: #3949AB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .header .brand {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .header h1 em {
+            font-style: normal;
+            color: var(--gold2);
+        }
+
+        .header .sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .header .date-pill {
+            display: inline-block;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            padding: 6px 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.05);
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: linear-gradient(135deg, #FFF8EC 0%, #FEF0D0 100%);
+            border: 2px solid var(--gold2);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .preview-section::before {
+            content: '⭐ PREVIEW — 重点关注';
+            position: absolute;
+            top: -16px;
+            left: 20px;
+            background: var(--gold2);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 6px 24px;
+            border-radius: 25px;
+            white-space: nowrap;
+            box-shadow: 0 3px 12px rgba(212, 168, 67, 0.3);
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .preview-card {
+            background: var(--card);
+            border: 1px solid rgba(212, 168, 67, .3);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(212, 168, 67, .08);
+        }
+
+        .preview-card .number {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--blue);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .preview-card .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .preview-card .change {
+            font-size: 9px;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* Section Title */
+        .sec-title {
+            display: inline-block;
+            background: linear-gradient(135deg, #7030A0 0%, #9966cc 100%);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 25px;
+            margin: 16px 0 12px 0;
+            box-shadow: 0 3px 10px rgba(112, 48, 160, 0.2);
+        }
+
+        .sec-title.live {
+            background: linear-gradient(135deg, #E74C3C 0%, #ec7063 100%);
+        }
+
+        .sec-title.coming {
+            background: linear-gradient(135deg, #1E6FB8 0%, #5dade2 100%);
+        }
+
+        .sec-title.sub {
+            background: linear-gradient(135deg, #0A7A6A 0%, #48c9b0 100%);
+        }
+
+        .sec-title.qimen {
+            background: linear-gradient(135deg, #8B0000 0%, #c06060 100%);
+        }
+
+        .sec-title.inner {
+            background: linear-gradient(135deg, #8B0000 0%, #c06060 100%);
+        }
+
+        /* Annual Section */
+        .annual-wrap {
+            background: linear-gradient(135deg, #FDF6E9 0%, #FFFFFF 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+            margin-bottom: 20px;
+        }
+
+        .annual-head {
+            background: linear-gradient(90deg, #FDF6E9, #FFFFFF);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .total-pill {
+            background: var(--gold2);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        .arow {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .arow:last-child {
+            border-bottom: none;
+        }
+
+        .arow-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .arow-info {
+            flex: 1;
+        }
+
+        .arow-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .arow-price {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .arow-count {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold2);
+            min-width: 50px;
+            text-align: right;
+        }
+
+        /* Grid Layout */
+        .grid-auto {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,.08);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 14px 0 0 14px;
+        }
+
+        .c-teal::before { background: var(--teal); }
+        .c-orange::before { background: var(--orange); }
+        .c-pink::before { background: var(--pink); }
+        .c-purple::before { background: var(--purple); }
+        .c-indigo::before { background: var(--indigo); }
+        .c-gold::before { background: var(--gold2); }
+        .c-blue::before { background: var(--blue); }
+        .c-green::before { background: var(--green); }
+        .c-maroon::before { background: var(--maroon); }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .card-title small {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .badge {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 15px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: #FEF3E8;
+            color: var(--orange);
+            border: 1px solid rgba(200, 90, 10, .2);
+        }
+
+        .chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-left: 4px;
+            margin-bottom: 8px;
+        }
+
+        .chip {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            flex: 1;
+            min-width: 50px;
+            text-align: center;
+            font-size: 9px;
+        }
+
+        .chip .cv {
+            font-size: 16px;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .chip .cl {
+            font-size: 8px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .chip .up {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            padding-left: 4px;
+            margin-bottom: 8px;
+        }
+
+        .tag {
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 15px;
+            border: 1px solid rgba(200, 90, 10, .25);
+            background: #FEF3E8;
+            color: var(--orange);
+        }
+
+        /* Subscription Table */
+        .sub-wrap {
+            background: linear-gradient(135deg, #E8F5F3 0%, #FFFFFF 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+            margin-bottom: 20px;
+        }
+
+        .sub-head {
+            background: linear-gradient(90deg, #E8F5F3, #FFFFFF);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .sub-head .total-pill {
+            background: var(--teal);
+        }
+
+        .srow {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .srow:last-child {
+            border-bottom: none;
+        }
+
+        .srow-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .srow-info {
+            flex: 1;
+        }
+
+        .srow-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .srow-detail {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        .srow-count {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--teal);
+            min-width: 45px;
+            text-align: right;
+        }
+
+        /* Inner Circle */
+        .inner-card {
+            background: linear-gradient(135deg, #FDF2F2 0%, #FFF 100%);
+            border: 2px solid rgba(139, 0, 0, .2);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(139, 0, 0, .05);
+        }
+
+        .inner-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .inner-head h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--maroon);
+        }
+
+        .inner-head .total-pill {
+            background: var(--maroon);
+        }
+
+        .inner-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .inner-chip {
+            background: #fff;
+            border: 1px solid rgba(139, 0, 0, .15);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .inner-chip .iv {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--maroon);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .inner-chip .il {
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 10px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+
+        .export-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gold2);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(212, 168, 67, 0.3);
+            transition: all .2s;
+            z-index: 1000;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 168, 67, 0.4);
+        }
+
+        .export-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            animation: fadeIn .3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,.2);
+            animation: slideUp .3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--gold2);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s;
+            z-index: 2001;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .modal-card-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 12px;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+
+        .modal-card-line {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .modal-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .modal-chip {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .modal-chip-value {
+            font-size: 18px;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .modal-chip-label {
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            background: #FEF3E8;
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(200, 90, 10, .2);
+        }
+
+        @media print {
+            body { padding: 10px; }
+            .export-btn { display: none; }
+            .header { margin-bottom: 12px; padding: 8px 0; }
+            .header h1 { font-size: 24px; margin-bottom: 2px; }
+            .preview-section { padding: 12px; margin-bottom: 14px; }
+            .preview-grid { gap: 8px; }
+            .preview-card { padding: 10px; }
+            .preview-card .number { font-size: 18px; }
+            .grid-auto { gap: 10px; margin-bottom: 14px; }
+            .card { padding: 12px; margin-bottom: 2px; }
+            .card-head { margin-bottom: 8px; }
+            .chips { gap: 4px; margin-bottom: 6px; }
+            .chip { padding: 5px 6px; font-size: 8px; }
+            .chip .cv { font-size: 14px; margin-bottom: 1px; }
+            .sec-title { margin: 12px 0 8px 0; padding: 4px 12px; font-size: 10px; }
+            .annual-wrap { margin-bottom: 14px; }
+            .arow { padding: 8px 12px; }
+            .sub-wrap { margin-bottom: 14px; }
+            .srow { padding: 8px 12px; font-size: 11px; }
+            .inner-card { padding: 12px; margin-bottom: 14px; }
+            .inner-grid { gap: 6px; }
+            .footer { font-size: 9px; padding-top: 8px; margin-top: 8px; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<button class="export-btn" onclick="exportPDF()" title="导出PDF">📥 Export PDF</button>
+
+<div class="header">
+    <div class="brand">Growth Valley</div>
+    <h1>数据总览 <em>Dashboard</em></h1>
+    <div class="sub">Ongoing Funnel · 持续成长，财富觉醒</div>
+    <div class="date-pill">📅 2026 年 06 月 12 日 · 10:36 AM</div>
+</div>
+
+<!-- PREVIEW SECTION -->
+<div class="preview-section">
+    <div style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 16px;">
+        <!-- Event: 奇门战略峰会 -->
+        <div style="background: #FFFFFF; border: 2px solid #8B0000; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="font-size: 13px; font-weight: 800; color: #8B0000; margin-bottom: 3px;">⭐ 奇门战略峰会</div>
+                    <div style="font-size: 11px; color: var(--muted);">截止 26/06/2026</div>
+                </div>
+                <div class="badge" style="background: #FFE5E5; color: #D0021B; border-color: rgba(208, 2, 27, .2); font-size: 9px; padding: 5px 10px;">剩 14 天</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #FDF2F2 0%, #FFFBFB 100%); border-radius: 12px; padding: 12px;">
+                <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
+                    <div style="text-align: center; padding-bottom: 8px; border-bottom: 1px solid rgba(139, 0, 0, 0.15);">
+                        <div style="font-size: 32px; font-weight: 900; color: #8B0000;">470 <span style="font-size: 16px; color: var(--green);">(+14)</span></div>
+                        <div style="font-size: 10px; color: var(--muted); font-weight: 600;">总注册</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; font-size: 10px; text-align: center;">
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: var(--green); font-size: 13px;">49</div>
+                            <div style="color: var(--muted); font-size: 9px;">USD 109</div>
+                        </div>
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: var(--orange); font-size: 13px;">64</div>
+                            <div style="color: var(--muted); font-size: 9px;">MYR 50</div>
+                        </div>
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: var(--purple); font-size: 13px;">44 <span style="font-size: 10px; color: var(--muted);">(88)</span></div>
+                            <div style="color: var(--muted); font-size: 9px;">MYR 100</div>
+                        </div>
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: var(--blue); font-size: 13px;">265</div>
+                            <div style="color: var(--muted); font-size: 9px;">Gold Access</div>
+                        </div>
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: #8A8A9A; font-size: 13px;">2</div>
+                            <div style="color: var(--muted); font-size: 9px;">Silver Access</div>
+                        </div>
+                        <div style="background: #F9F9F9; border-radius: 8px; padding: 6px;">
+                            <div style="font-weight: 800; color: var(--teal); font-size: 13px;">2</div>
+                            <div style="color: var(--muted); font-size: 9px;">Free</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ANNUAL -->
+<div class="sec-title">🏆 全年学习会员</div>
+<div class="annual-wrap">
+    <div class="annual-head">
+        <span>全年学习 · Gold Access & Silver Access</span>
+        <div class="total-pill">总计 973 人</div>
+    </div>
+    <div class="arow">
+        <div class="arow-icon">🥇</div>
+        <div class="arow-info">
+            <div class="arow-name">Gold Access</div>
+            <div class="arow-price">USD 197</div>
+        </div>
+        <div class="arow-count">442</div>
+    </div>
+    <div class="arow">
+        <div class="arow-icon">🥈</div>
+        <div class="arow-info">
+            <div class="arow-name">Silver Access</div>
+            <div class="arow-price">USD 97</div>
+        </div>
+        <div class="arow-count">531</div>
+    </div>
+</div>
+
+<!-- LIVE -->
+<div class="sec-title live">🔴 进行中漏斗</div>
+<div class="grid-auto">
+<div class="card c-orange">
+        <div class="card-head">
+            <div class="card-title">人生赢家 · 顶级理气风水<small>Plan A · 截止 03/07/2026</small></div>
+            <div class="badge">剩 21 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--orange)">146</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">100</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">25</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">21</div><div class="cl">Revision</div></div>
+        </div>
+        <div class="tags"><span class="tag">Deposit: 79 人</span></div>
+    </div>
+
+    <div class="card c-pink">
+        <div class="card-head">
+            <div class="card-title">人生赢家 · 顶级理气风水<small>Plan B · 截止 03/07/2026</small></div>
+            <div class="badge">剩 21 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--pink)">72</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">41</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">27</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">4</div><div class="cl">Revision</div></div>
+        </div>
+    </div>
+
+    <div class="card c-purple">
+        <div class="card-head">
+            <div class="card-title">人生赢家 · 顶级理气风水<small>Plan C · 截止 03/07/2026</small></div>
+            <div class="badge">剩 21 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--purple)">37</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">26</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">8</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">3</div><div class="cl">Revision</div></div>
+        </div>
+    </div>
+
+
+<div class="card c-gold">
+        <div class="card-head">
+            <div class="card-title">富裕人生 Plan A 2026<small>截止 11/07/2026</small></div>
+            <div class="badge">剩 29 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--gold2)">54</div><div class="cl">总报名 <span class="up">+2</span></div></div>
+            <div class="chip"><div class="cv">37</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">14</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">3</div><div class="cl">Revision</div></div>
+        </div>
+        <div class="tags"><span class="tag">Deposit: 59 人</span></div>
+    </div>
+
+    <div class="card c-pink">
+        <div class="card-head">
+            <div class="card-title">富裕人生 Plan B 2026<small>截止 11/07/2026</small></div>
+            <div class="badge">剩 29 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--pink)">58</div><div class="cl">总报名 <span class="up">+1</span></div></div>
+            <div class="chip"><div class="cv">45</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">11</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">2</div><div class="cl">Revision</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- COMING -->
+<div class="sec-title coming">🗓️ 预售 · 即将开始</div>
+<div class="grid-auto">
+    <div class="card c-gold">
+        <div class="card-head">
+            <div class="card-title">财富觉醒 Abundance<small>截止 03/09/2026</small></div>
+            <div class="badge">剩 83 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--gold2)">33</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">9</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">9</div><div class="cl">场地费</div></div>
+            <div class="chip"><div class="cv">15</div><div class="cl">Crown 👑</div></div>
+        </div>
+    </div>
+
+    <div class="card c-indigo">
+        <div class="card-head">
+            <div class="card-title">日本东密能量之旅<small>截止 12/10/2026</small></div>
+            <div class="badge">剩 122 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--indigo)">20</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">6</div><div class="cl" style="font-size:7px;">Non Inner<br>Deposit<br>RM 21,800</div></div>
+            <div class="chip"><div class="cv">9</div><div class="cl" style="font-size:7px;">Non Inner<br>No Deposit<br>RM 22,800</div></div>
+            <div class="chip"><div class="cv">2</div><div class="cl" style="font-size:7px;">家属 A<br>RM 19,800</div></div>
+            <div class="chip"><div class="cv">2</div><div class="cl" style="font-size:7px;">家属 B<br>RM 18,800</div></div>
+        </div>
+        <div class="tags"><span class="tag">Deposit: 71 人</span></div>
+    </div>
+
+    <div class="card c-blue">
+        <div class="card-head">
+            <div class="card-title">无限丰盛显化 Unlimited Abundance Retreat<small>截止 09/12/2026</small></div>
+            <div class="badge">剩 180 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--blue)">12</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">3</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">9</div><div class="cl">Ins</div></div>
+        </div>
+    </div>
+
+    <div class="card c-green">
+        <div class="card-head">
+            <div class="card-title">奇门遁甲预测班<small>截止 14/11/2026</small></div>
+            <div class="badge">剩 155 天</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--green)">18</div><div class="cl">总报名</div></div>
+            <div class="chip"><div class="cv">15</div><div class="cl">Full</div></div>
+            <div class="chip"><div class="cv">1</div><div class="cl">Ins</div></div>
+            <div class="chip"><div class="cv">2</div><div class="cl">Revision</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- SUBSCRIPTION -->
+<div class="sec-title sub">🔄 订阅计划 Subscription Program</div>
+<div class="sub-wrap">
+    <div class="sub-head">
+        <span>豐盛人生 · 订阅会员</span>
+        <div class="total-pill">现有会员 826 人</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">1</div>
+        <div class="srow-info">
+            <div class="srow-name">豐盛人生 2024 <span style="font-size:8px;color:var(--green);font-weight:600;">（还没过期）</span></div>
+            <div class="srow-detail">USD 47 Monthly & USD 470 Yearly</div>
+        </div>
+        <div class="srow-count">167</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">2</div>
+        <div class="srow-info">
+            <div class="srow-name">豐盛人生 470 Yearly Renew 2025</div>
+            <div class="srow-detail">USD 470 Yearly</div>
+        </div>
+        <div class="srow-count">44</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">3</div>
+        <div class="srow-info">
+            <div class="srow-name">豐盛人生 470 Yearly Renew 2026</div>
+            <div class="srow-detail">USD 470 Yearly</div>
+        </div>
+        <div class="srow-count">429</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">4</div>
+        <div class="srow-info">
+            <div class="srow-name">豐盛人生 897 Yearly Renew 2026</div>
+            <div class="srow-detail">USD 897 Yearly</div>
+        </div>
+        <div class="srow-count">137</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">5</div>
+        <div class="srow-info">
+            <div class="srow-name">豐盛人生 997 Yearly 2025</div>
+            <div class="srow-detail">USD 997 Yearly & USD 97 Monthly</div>
+        </div>
+        <div class="srow-count">49</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">6</div>
+        <div class="srow-info">
+            <div class="srow-name">奇门学霸會 2025</div>
+            <div class="srow-detail">持续学习课程</div>
+        </div>
+        <div class="srow-count">208</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">7</div>
+        <div class="srow-info">
+            <div class="srow-name">奇门学霸會 2026</div>
+            <div class="srow-detail">持续学习课程</div>
+        </div>
+        <div class="srow-count">85</div>
+    </div>
+    <div class="srow">
+        <div class="srow-num">8</div>
+        <div class="srow-info">
+            <div class="srow-name">奇门全科 2026</div>
+            <div class="srow-detail">持续学习课程</div>
+        </div>
+        <div class="srow-count">8</div>
+    </div>
+</div>
+
+<!-- QIMEN SERIES -->
+<div class="sec-title qimen">☯️ 奇门系列</div>
+<div class="grid-auto">
+    <div class="card c-maroon">
+        <div class="card-head">
+            <div class="card-title">奇门学霸會 2025<small>进行中</small></div>
+            <div class="badge">进行中</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--maroon)">208</div><div class="cl">总报名</div></div>
+        </div>
+    </div>
+
+    <div class="card c-maroon">
+        <div class="card-head">
+            <div class="card-title">奇门学霸會 2026<small>进行中</small></div>
+            <div class="badge">进行中</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--maroon)">85</div><div class="cl">总报名</div></div>
+        </div>
+    </div>
+
+    <div class="card c-maroon">
+        <div class="card-head">
+            <div class="card-title">奇门全科 2026<small>进行中</small></div>
+            <div class="badge">进行中</div>
+        </div>
+        <div class="chips">
+            <div class="chip"><div class="cv" style="color:var(--maroon)">8</div><div class="cl">总报名</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- INNER CIRCLE -->
+<div class="sec-title inner">💎 Inner Circle</div>
+<div class="inner-card">
+    <div class="inner-head">
+        <h3>💎 Inner Circle</h3>
+        <div class="total-pill">总计 41 人</div>
+    </div>
+    <div class="inner-grid">
+        <div class="inner-chip">
+            <div class="iv">11</div>
+            <div class="il">New 新加入</div>
+        </div>
+        <div class="inner-chip">
+            <div class="iv">14</div>
+            <div class="il">2nd yr 续约</div>
+        </div>
+        <div class="inner-chip">
+            <div class="iv">7</div>
+            <div class="il">3rd yr 续约</div>
+        </div>
+        <div class="inner-chip">
+            <div class="iv">9</div>
+            <div class="il">4th yr 续约</div>
+        </div>
+    </div>
+    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(139, 0, 0, .15);">
+        <div class="inner-chip" style="background: linear-gradient(135deg, #FFF5F5 0%, #FFF 100%); border: 2px solid var(--maroon);">
+            <div class="iv">13 <span style="font-size:11px;color:var(--green);font-weight:700;">+1</span></div>
+            <div class="il">Crown 👑</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">Growth Valley · 数据截至 2026 / 06 / 12 · 最后更新：10:36 AM · 愿每一个灵魂都能财富觉醒 ✨</div>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+        <button class="modal-close-btn" onclick="closeModal()">✕</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+function exportPDF() {
+    const element = document.body;
+    const opt = {
+        margin: 5,
+        filename: `Growth_Valley_Dashboard_${new Date().toISOString().split('T')[0]}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    html2pdf().set(opt).from(element).save();
+}
+
+// Card expansion functionality
+function initializeCardClicks() {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            // Avoid triggering modal when clicking badges/tags
+            if (e.target.closest('.badge') || e.target.closest('.tag')) return;
+
+            const titleEl = this.querySelector('.card-title');
+            const titleText = titleEl?.textContent.trim() || '';
+            const titleSmall = titleEl?.querySelector('small')?.textContent || '';
+
+            const badge = this.querySelector('.badge')?.textContent.trim() || '';
+            const colorClass = Array.from(this.classList).find(cls => cls.startsWith('c-')) || '';
+
+            // Collect chips data
+            const chipsElements = this.querySelectorAll('.chip');
+            const chipsData = Array.from(chipsElements).map(chip => {
+                const value = chip.querySelector('.cv')?.textContent.trim() || '';
+                const label = chip.querySelector('.cl')?.textContent.trim() || '';
+                return { value, label };
+            });
+
+            // Collect tags data
+            const tagsElements = this.querySelectorAll('.tag');
+            const tagsData = Array.from(tagsElements).map(tag => tag.textContent.trim());
+
+            showModal(titleText, titleSmall, badge, colorClass, chipsData, tagsData);
+        });
+    });
+}
+
+function showModal(titleText, titleSmall, badge, colorClass, chipsData, tagsData) {
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalCard = document.getElementById('modalCard');
+    const modalContent = document.getElementById('modalContent');
+
+    // Set modal card color based on the original card
+    modalCard.className = 'modal-card';
+    let borderColor = 'var(--text)';
+    if (colorClass) {
+        const colorMap = {
+            'c-teal': 'var(--teal)',
+            'c-orange': 'var(--orange)',
+            'c-pink': 'var(--pink)',
+            'c-purple': 'var(--purple)',
+            'c-indigo': 'var(--indigo)',
+            'c-gold': 'var(--gold2)',
+            'c-blue': 'var(--blue)',
+            'c-green': 'var(--green)',
+            'c-maroon': 'var(--maroon)'
+        };
+        borderColor = colorMap[colorClass] || 'var(--text)';
+        modalCard.style.borderLeft = `6px solid ${borderColor}`;
+    }
+
+    let badgeHtml = '';
+    if (badge) {
+        badgeHtml = `<div class="modal-badge">${badge}</div>`;
+    }
+
+    let chipsHtml = '';
+    if (chipsData.length > 0) {
+        chipsHtml = '<div class="modal-chips">';
+        chipsData.forEach(chip => {
+            chipsHtml += `
+                <div class="modal-chip">
+                    <div class="modal-chip-value">${chip.value}</div>
+                    <div class="modal-chip-label">${chip.label}</div>
+                </div>
+            `;
+        });
+        chipsHtml += '</div>';
+    }
+
+    let tagsHtml = '';
+    if (tagsData.length > 0) {
+        tagsHtml = '<div style="margin-top: 12px;">';
+        tagsData.forEach(tag => {
+            tagsHtml += `<div class="modal-badge" style="display: inline-block; margin-right: 6px;">${tag}</div>`;
+        });
+        tagsHtml += '</div>';
+    }
+
+    modalContent.innerHTML = `
+        ${badgeHtml}
+        <div class="modal-card-title">${titleText}</div>
+        <div class="modal-card-line">${titleSmall}</div>
+        ${chipsHtml}
+        ${tagsHtml}
+    `;
+
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    const modalOverlay = document.getElementById('modalOverlay');
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside the card
+document.addEventListener('DOMContentLoaded', function() {
+    const modalOverlay = document.getElementById('modalOverlay');
+    modalOverlay?.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) {
+            closeModal();
+        }
+    });
+
+    // Initialize card clicks
+    initializeCardClicks();
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>
